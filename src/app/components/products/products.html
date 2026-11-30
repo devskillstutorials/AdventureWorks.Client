@@ -1,0 +1,32 @@
+
+<div class="products-container">
+
+  <h2>AdventureWorks Products</h2>
+
+  <p>Total Products: {{ products().length }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Product ID</th>
+        <th>Product Name</th>
+        <th>Product Number</th>
+        <th>Color</th>
+        <th>List Price</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (product of products(); track product.productId) {
+        <tr>
+          <td>{{ product.productId }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.productNumber }}</td>
+          <td>{{ product.color ?? 'N/A' }}</td>
+          <td>{{ product.listPrice | currency:'USD' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+</div>
