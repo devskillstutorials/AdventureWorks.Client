@@ -8,10 +8,10 @@ import { Product } from '../models/product';
   providedIn: 'root'
 })
 export class ProductService {
-
+  
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:5080/api/products';
+  private apiUrl = 'https://adventureworks-api-unique-bueaabesd3e7euhc.centralindia-01.azurewebsites.net/api/products';
 
   getProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(this.apiUrl);
